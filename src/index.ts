@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express, { type NextFunction, type Request, type Response } from "express";
 import cors from "cors";
+import multer from "multer";
 import { ObjectId } from "mongodb";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import { getAuth, memoryAuthDb, ROLES, seedAdmin, type Role } from "./auth.js";
@@ -81,6 +82,38 @@ app.delete("/api/content/:collection", requireRole(["admin"]), async (req, res) 
   if (!req.body?.id) return fail(res, "Item id is required.");
   const removed = await deleteItem(req.params.collection as CollectionName, String(req.body.id));
   return removed ? ok(res, { id: req.body.id }) : fail(res, "Item not found.", 404);
+});
+
+// ---- Image upload (admin/editor) -> ImgBB ----
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    if (["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.mimetype)) cb(null, true);
+    else cb(new Error("Only JPEG, PNG, WebP or GIF images are allowed."));
+  },
+});
+app.post("/api/upload", requireRole(["admin", "editor"]), (req, res) => {
+  upload.single("image")(req, res, async (err: unknown) => {
+    if (err) return fail(res, err instanceof Error ? err.message : "Upload failed.", 400);
+    const file = (req as Request & { file?: Express.Multer.File }).file;
+    if (!file) return fail(res, "No image file received. Choose an image first.", 400);
+    const apiKey = process.env.IMGBB_API_KEY;
+    if (!apiKey) return fail(res, "Image upload is not configured: set IMGBB_API_KEY in the server environment variables, or paste an image URL instead.", 503);
+    try {
+      const form = new FormData();
+      form.append("image", file.buffer.toString("base64"));
+      form.append("name", file.originalname.replace(/\.[^.]+$/, ""));
+      const imgRes = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST", body: form, signal: AbortSignal.timeout(45000),
+      });
+      const json = (await imgRes.json().catch(() => null)) as { success?: boolean; data?: { url?: string; display_url?: string; thumb?: { url?: string } } } | null;
+      if (!imgRes.ok || !json?.success || !json.data?.url) return fail(res, "ImgBB upload failed. Check IMGBB_API_KEY or paste an image URL instead.", 502);
+      ok(res, { url: json.data.url, displayUrl: json.data.display_url ?? json.data.url, thumbUrl: json.data.thumb?.url ?? json.data.url }, 201);
+    } catch {
+      fail(res, "Image upload failed. Please try again or paste an image URL instead.", 502);
+    }
+  });
 });
 
 // ---- Messages ----

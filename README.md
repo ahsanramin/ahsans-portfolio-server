@@ -22,6 +22,7 @@ The **server** for Ahsan Labib Ramin's premium portfolio — companion to the **
 - `ADMIN_EMAIL` always gets the **admin** role — including via Google sign-in; other Google users default to **member**
 - **Content CRUD** for projects, skills, services, testimonials, blog posts and experience/education
 - **Messages inbox** — contact-form submissions, read/unread, delete
+- **Image upload** — `POST /api/upload` (admin/editor, JPEG/PNG/WebP/GIF up to 5 MB) uploads to ImgBB when `IMGBB_API_KEY` is set; without it the API returns a clear error and image URLs can be pasted instead
 - **Optional SMTP notification** — new contact messages emailed via Nodemailer when SMTP env vars are set; skipped gracefully otherwise (message still saved)
 - **Users management** (admin): create users, change roles, delete
 - **Profile/settings** API powering the public site
@@ -57,6 +58,8 @@ SMTP_HOST=
 SMTP_PORT=587
 SMTP_USER=
 SMTP_PASS=
+# Image uploads from the dashboard (free key from https://api.imgbb.com)
+IMGBB_API_KEY=
 CONTACT_RECEIVER_EMAIL=
 ```
 
@@ -98,6 +101,7 @@ npm run start      # node dist/index.js
 | `POST` | `/api/content/:collection` | Admin, Editor | Create item |
 | `PUT` | `/api/content/:collection` | Admin, Editor | Update item |
 | `DELETE` | `/api/content/:collection` | Admin | Delete item |
+| `POST` | `/api/upload` | Admin, Editor | Upload image to ImgBB (needs `IMGBB_API_KEY`) |
 | `POST` | `/api/messages` | Public | Submit contact message (+ optional SMTP email) |
 | `GET` | `/api/messages` | Admin, Editor, Member | List messages |
 | `PATCH` | `/api/messages` | Admin, Editor | Mark read/unread |

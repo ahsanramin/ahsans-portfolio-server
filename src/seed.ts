@@ -31,13 +31,25 @@ export function seedContent(): SeedContent {
       { id: "book-vibe", title: "BOOK-VIBE", category: "Web Application", description: "Book discovery and reading-list web application with search, details and wishlist features.", longDescription: "A book platform with catalog browsing, book detail pages, reading lists and wishlist management in a clean, responsive interface.", tech: "React, React Router, Tailwind CSS, JavaScript", liveUrl: "https://book-vibe-lime-delta.vercel.app/", githubUrl: "https://github.com/ahsanramin/BOOK-VIBE", image: "", tier: "more", order: "5", features: "Book catalog & search, Reading list and wishlist, Book detail pages", featured: "no" },
       { id: "hero-io", title: "HERO.IO", category: "Web Application", description: "App store style web application with app listings, details, installation flow and charts.", longDescription: "An app-store experience with searchable app listings, detail pages, install/uninstall state and data visualisation.", tech: "React, React Router, Tailwind CSS, Recharts", liveUrl: "https://hero-io-jade.vercel.app/", githubUrl: "https://github.com/ahsanramin/HERO.IO", image: "", tier: "more", order: "6", features: "App listings & search, Install / uninstall flow, Data visualisation charts", featured: "no" },
     ],
+    // Skills from Programming Hero Complete Web Development (Batch 13) certificate
+    // — HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js, MongoDB —
+    // plus TypeScript and Tailwind CSS used in production projects.
     skills: [
-      ["HTML5", "Frontend", "95"], ["CSS3", "Frontend", "92"], ["JavaScript", "Language", "90"],
-      ["TypeScript", "Language", "85"], ["React.js", "Frontend", "90"], ["Next.js", "Frontend", "88"],
-      ["Tailwind CSS", "Frontend", "92"], ["Node.js", "Backend", "85"], ["Express.js", "Backend", "85"],
-      ["MongoDB", "Database", "84"], ["REST APIs", "Backend", "88"], ["Git & GitHub", "Tools", "88"],
-      ["Vercel Deployment", "Tools", "86"], ["Authentication & Roles", "Backend", "84"],
-    ].map(([name, category, level], i) => ({ id: `skill-${i + 1}`, name, category, level })),
+      ["HTML", "Frontend", "Semantic, accessible page structure for production websites."],
+      ["CSS", "Frontend", "Responsive layouts, animations and premium visual design."],
+      ["JavaScript", "Frontend", "Interactive web applications and modern ES6+ development."],
+      ["TypeScript", "Frontend", "Type-safe React, Next.js and Node.js codebases."],
+      ["React.js", "Frontend", "Component-based interfaces, hooks, routing and state management."],
+      ["Next.js", "Frontend", "Full-stack React apps with App Router, SSR and API routes."],
+      ["Tailwind CSS", "Frontend", "Utility-first responsive design systems (Tailwind CSS v4)."],
+      ["Node.js", "Backend", "Server-side JavaScript for APIs and full-stack applications."],
+      ["Express.js", "Backend", "REST API servers with validation, auth and role-based access."],
+      ["REST APIs", "Backend", "Designed and consumed REST APIs for dashboards and web apps."],
+      ["Authentication & Roles", "Backend", "Email/password and Google sign-in with admin/editor/member roles."],
+      ["MongoDB", "Database", "Document database design for content, users and applications."],
+      ["Git & GitHub", "Tools", "Version control, repositories and collaborative workflows."],
+      ["Vercel Deployment", "Tools", "Deploying and managing production client and server projects."],
+    ].map(([name, category, description], i) => ({ id: `skill-${i + 1}`, name, category, description })),
     services: [
       { id: "svc-websites", title: "Premium Websites", icon: "🌐", description: "Fast, fully responsive, premium-design websites for businesses, schools, coaching centres and organisations.", deliverables: "Responsive premium design, Contact form & social links, SEO-friendly pages, Fast loading", price: "From ৳15,000" },
       { id: "svc-webapps", title: "Full-Stack Web Applications", icon: "🧩", description: "Complete web apps with authentication, role-based dashboards, databases and admin panels.", deliverables: "Authentication & user roles, Admin dashboard, Database design, Deployment included", price: "From ৳40,000" },

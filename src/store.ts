@@ -42,6 +42,22 @@ export async function initStore(): Promise<void> {
     const col = database.collection(name);
     if ((await col.countDocuments()) === 0 && seed[name].length) await col.insertMany(seed[name] as never[]);
   }
+  // Skills sync: add any missing seeded skills to an already-seeded production DB
+  // (upsert by name, $setOnInsert only) and fill a missing description — admin
+  // edits, renames and deletions of other content are never overwritten.
+  const aliases: Record<string, string[]> = { HTML: ["HTML5"], CSS: ["CSS3"] };
+  for (const skill of seed.skills) {
+    const names = [String(skill.name), ...(aliases[String(skill.name)] ?? [])];
+    const existing = await database.collection("skills").findOne({ name: { $in: names } });
+    if (!existing) {
+      await database.collection("skills").insertOne(skill as never);
+    } else if (!existing.description) {
+      await database.collection("skills").updateOne(
+        { _id: existing._id },
+        { $set: { description: skill.description, category: existing.category || skill.category } },
+      );
+    }
+  }
   const settingsCol = database.collection("settings");
   if ((await settingsCol.countDocuments()) === 0) {
     await settingsCol.insertOne({ _id: "main" as never, ...seed.settings });
