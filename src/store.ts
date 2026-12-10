@@ -92,6 +92,8 @@ export async function initStore(): Promise<void> {
       }
     }
   }
+  // Service prices removed at the owner's request: clear any stored prices.
+  await database.collection("services").updateMany({}, { $unset: { price: "" } });
   const settingsCol = database.collection("settings");
   if ((await settingsCol.countDocuments()) === 0) {
     await settingsCol.insertOne({ _id: "main" as never, ...seed.settings });
