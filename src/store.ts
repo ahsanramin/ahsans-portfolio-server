@@ -58,13 +58,28 @@ export async function initStore(): Promise<void> {
       );
     }
   }
+  // Projects sync: insert missing seeded projects; fill only missing/broken
+  // image and liveUrl — admin-uploaded images and edits are never overwritten.
+  for (const project of seed.projects) {
+    const existing = await database.collection("projects").findOne({ id: project.id });
+    if (!existing) {
+      await database.collection("projects").insertOne(project as never);
+    } else {
+      const patch: Record<string, unknown> = {};
+      if (!existing.image && project.image) patch.image = project.image;
+      if (!existing.liveUrl && project.liveUrl) patch.liveUrl = project.liveUrl;
+      if (Object.keys(patch).length) {
+        await database.collection("projects").updateOne({ _id: existing._id }, { $set: patch });
+      }
+    }
+  }
   const settingsCol = database.collection("settings");
   if ((await settingsCol.countDocuments()) === 0) {
     await settingsCol.insertOne({ _id: "main" as never, ...seed.settings });
   } else {
-    // Replace the old broken ImgBB profile photo with the reliable GitHub avatar.
+    // Replace broken/unreliable external profile photos with the bundled local photo.
     await settingsCol.updateOne(
-      { _id: "main" as never, photo: { $regex: "i\\.ibb\\.co/S4Q46kFP" } },
+      { _id: "main" as never, photo: { $regex: "i\\.ibb\\.co/S4Q46kFP|github\\.com/ahsanramin\\.png" } },
       { $set: { photo: seed.settings.photo } },
     );
   }
