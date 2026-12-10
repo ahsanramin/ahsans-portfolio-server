@@ -58,6 +58,14 @@ export async function initStore(): Promise<void> {
       );
     }
   }
+  // Removed from the portfolio at the owner's request (GitHub repos untouched):
+  // delete any existing production rows for these two projects on startup.
+  await database.collection("projects").deleteMany({
+    $or: [
+      { id: { $in: ["react-fundamentals", "foundation-program-assignment-1"] } },
+      { title: { $in: ["React Fundamentals", "Foundation Program Assignment 1"] } },
+    ],
+  });
   // Dedupe projects by id (concurrent cold-start inserts can duplicate seed rows).
   {
     const all = await database.collection("projects").find({}).toArray();
