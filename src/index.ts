@@ -55,7 +55,42 @@ app.all("/api/auth/*", async (req, res) => {
 });
 
 // ---- Health / root ----
-app.get("/", (_req, res) => ok(res, { name: "Ahsan Portfolio Server", status: "running", version: "1.0.0" }));
+app.get("/", (req, res) => {
+  if (!req.accepts("html") || req.accepts(["json", "html"]) === "json") {
+    return ok(res, { name: "Ahsan Portfolio Server", status: "running", version: "1.0.0" });
+  }
+  res.type("html").send(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahsan Portfolio Server — Aurum Prime</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;color:#fff;min-height:100vh;
+background:radial-gradient(900px 480px at 15% -10%,rgba(11,122,85,.45),transparent 60%),radial-gradient(800px 420px at 90% 0%,rgba(201,162,39,.35),transparent 55%),linear-gradient(135deg,#07182e,#0b2440 55%,#065f46 130%)}
+.wrap{max-width:960px;margin:0 auto;padding:64px 24px}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#6ee7b7;font-weight:700;font-size:13px}
+h1{font-size:clamp(34px,6vw,56px);margin:18px 0 8px;line-height:1.1}
+.gold{background:linear-gradient(90deg,#f5d67b,#c9a227,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{color:rgba(255,255,255,.85);font-size:18px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;backdrop-filter:blur(8px);box-shadow:0 24px 60px -24px rgba(0,0,0,.5)}
+.card h3{margin:0 0 10px;color:#f5d67b}code{color:#6ee7b7;font-size:13px}li{margin:6px 0;color:rgba(255,255,255,.85)}
+a.btn{display:inline-block;margin:24px 10px 0 0;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(90deg,#0b7a55,#10b981);box-shadow:0 18px 40px -16px rgba(16,185,129,.7)}
+a.ghost{background:transparent;border:1px solid rgba(255,255,255,.4)}
+footer{margin-top:48px;color:rgba(255,255,255,.6);font-size:14px}
+</style></head><body><div class="wrap">
+<span class="badge">● Status: Running · v1.0.0</span>
+<h1>Ahsan Portfolio <span class="gold">Server</span></h1>
+<p class="lead">Premium full-stack API for Ahsan Labib Ramin's portfolio — authentication with Google sign-in, role-based dashboard CRUD, image uploads and a contact-message inbox. Aurum Prime design family: navy, emerald and gold.</p>
+<a class="btn" href="https://ahsans-portfolio-black.vercel.app">Visit Portfolio ↗</a>
+<a class="btn ghost" href="https://github.com/ahsanramin/ahsans-portfolio-server">GitHub ↗</a>
+<div class="grid">
+<div class="card"><h3>Health</h3><ul><li><code>GET /api/health</code></li><li><code>GET /api/settings</code></li></ul></div>
+<div class="card"><h3>Content API</h3><ul><li><code>GET /api/content/:collection</code></li><li><code>POST/PUT/DELETE /api/content/:collection</code></li><li>projects · skills · services · posts</li></ul></div>
+<div class="card"><h3>Auth & Dashboard</h3><ul><li><code>/api/auth/*</code> — email + Google</li><li><code>GET /api/dashboard</code></li><li><code>POST /api/upload</code> — admin/editor</li></ul></div>
+<div class="card"><h3>Messages & Users</h3><ul><li><code>POST /api/messages</code></li><li><code>GET/PATCH/DELETE /api/messages</code></li><li><code>/api/users</code> — admin only</li></ul></div>
+</div>
+<footer>© ${new Date().getFullYear()} Ahsan Labib Ramin · Next.js · Express.js · MongoDB · Better Auth</footer>
+</div></body></html>`);
+});
 app.get("/api/health", (_req, res) => ok(res, { status: "ok", database: getDb() ? "mongodb" : "in-memory" }));
 
 // ---- Settings / profile ----
