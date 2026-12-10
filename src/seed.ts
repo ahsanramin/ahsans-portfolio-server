@@ -13,7 +13,7 @@ export function seedContent(): SeedContent {
       about:
         "I am Ahsan Labib Ramin, a full-stack web developer from Netrokona, Bangladesh, and a Class 9 student at Netrokona Collectorate School. I completed the Programming Hero Complete Web Development Course (Batch 13) with a Certificate of Completion with Excellence. I build fast, premium, fully responsive websites and web applications — from school and business websites to dashboards, booking systems and REST APIs — with clean code and a polished user experience.",
       location: "Netrokona, Bangladesh",
-      photo: "https://i.ibb.co/S4Q46kFP/b97c00b49bae.jpg",
+      photo: "https://github.com/ahsanramin.png",
       email: "ahsanramin25@gmail.com",
       phone: "01791709212",
       facebook: "https://www.facebook.com/ahsanramin25/",

@@ -17,6 +17,12 @@ const PORT = Number(process.env.PORT || 5000);
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 
 app.use(cors({ origin: [CLIENT_URL], credentials: true }));
+// Serverless cold start: wait for DB connect + seed before serving any request,
+// otherwise the first request can see empty collections ("0 projects").
+const ready: Promise<void> = initStore().then(() => seedAdmin()).catch((err) => {
+  console.error("Store init failed:", err instanceof Error ? err.message : err);
+});
+app.use(async (_req, _res, next) => { await ready; next(); });
 app.use(express.json({ limit: "2mb" }));
 
 const ok = (res: Response, data: unknown, status = 200) => res.status(status).json({ success: true, data });
@@ -231,14 +237,13 @@ app.get("/api/dashboard", requireRole(["admin", "editor", "member"]), async (req
 app.use((_req, res) => fail(res, "Route not found.", 404));
 
 async function start() {
-  await initStore();
-  await seedAdmin();
+  await ready;
   app.listen(PORT, () => console.log(`🚀 Portfolio server running on http://localhost:${PORT}`));
 }
 
 // Vercel serverless: export app; local/traditional hosts: listen.
 if (process.env.VERCEL) {
-  void initStore().then(() => seedAdmin());
+  void ready;
 } else {
   void start();
 }

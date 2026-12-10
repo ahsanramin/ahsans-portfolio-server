@@ -13,7 +13,7 @@
 
 ## ✨ Overview
 
-The **server** for Ahsan Labib Ramin's premium portfolio — companion to the **[portfolio](https://github.com/ahsanramin/portfolio)** client (Next.js + Tailwind CSS v4). It provides authentication, role-based content APIs, a contact-message inbox and optional SMTP email notifications.
+The **server** for Ahsan Labib Ramin's premium portfolio — companion to the **[portfolio](https://github.com/ahsanramin/ahsans-portfolio)** client (Next.js + Tailwind CSS v4). It provides authentication, role-based content APIs, a contact-message inbox and optional SMTP email notifications.
 
 ## 🚀 Features
 
@@ -46,6 +46,9 @@ PORT=5000
 NODE_ENV=development
 CLIENT_URL=http://localhost:3000
 BETTER_AUTH_URL=http://localhost:3000
+# Production: CLIENT_URL=https://ahsans-portfolio-black.vercel.app
+# Production: BETTER_AUTH_URL=https://ahsans-portfolio-black.vercel.app
+# Live server: https://ahsans-portfolio-server.vercel.app
 BETTER_AUTH_SECRET=dev-only-change-this-secret-before-production
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=

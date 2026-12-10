@@ -61,6 +61,12 @@ export async function initStore(): Promise<void> {
   const settingsCol = database.collection("settings");
   if ((await settingsCol.countDocuments()) === 0) {
     await settingsCol.insertOne({ _id: "main" as never, ...seed.settings });
+  } else {
+    // Replace the old broken ImgBB profile photo with the reliable GitHub avatar.
+    await settingsCol.updateOne(
+      { _id: "main" as never, photo: { $regex: "i\\.ibb\\.co/S4Q46kFP" } },
+      { $set: { photo: seed.settings.photo } },
+    );
   }
   console.log("✅ MongoDB connected and seeded.");
 }
