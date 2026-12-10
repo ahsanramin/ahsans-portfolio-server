@@ -63,19 +63,25 @@ app.get("/", (req, res) => {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ahsan Portfolio Server — Aurum Prime</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;color:#fff;min-height:100vh;
-background:radial-gradient(900px 480px at 15% -10%,rgba(11,122,85,.45),transparent 60%),radial-gradient(800px 420px at 90% 0%,rgba(201,162,39,.35),transparent 55%),linear-gradient(135deg,#07182e,#0b2440 55%,#065f46 130%)}
-.wrap{max-width:960px;margin:0 auto;padding:64px 24px}
-.badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#6ee7b7;font-weight:700;font-size:13px}
-h1{font-size:clamp(34px,6vw,56px);margin:18px 0 8px;line-height:1.1}
-.gold{background:linear-gradient(90deg,#f5d67b,#c9a227,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
-p.lead{color:rgba(255,255,255,.85);font-size:18px;max-width:680px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;backdrop-filter:blur(8px);box-shadow:0 24px 60px -24px rgba(0,0,0,.5)}
-.card h3{margin:0 0 10px;color:#f5d67b}code{color:#6ee7b7;font-size:13px}li{margin:6px 0;color:rgba(255,255,255,.85)}
-a.btn{display:inline-block;margin:24px 10px 0 0;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(90deg,#0b7a55,#10b981);box-shadow:0 18px 40px -16px rgba(16,185,129,.7)}
-a.ghost{background:transparent;border:1px solid rgba(255,255,255,.4)}
-footer{margin-top:48px;color:rgba(255,255,255,.6);font-size:14px}
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;color:#fff;min-height:100vh;position:relative;overflow-x:hidden;
+background:radial-gradient(1000px 540px at 12% -18%,rgba(16,185,129,.55),transparent 60%),radial-gradient(900px 500px at 92% -10%,rgba(212,175,55,.42),transparent 55%),radial-gradient(820px 620px at 78% 118%,rgba(5,150,105,.42),transparent 60%),linear-gradient(135deg,#030d1a,#0a2547 48%,#064e3b 105%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,black 30%,transparent 78%);mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,black 30%,transparent 78%)}
+.wrap{position:relative;max-width:1040px;margin:0 auto;padding:72px 24px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.5);color:#a7f3d0;font-weight:800;font-size:13px;box-shadow:0 10px 30px -12px rgba(16,185,129,.7)}
+h1{font-family:Sora,Inter,sans-serif;font-size:clamp(42px,7.5vw,76px);margin:22px 0 10px;line-height:1.03;letter-spacing:-.02em}
+.gold{background:linear-gradient(92deg,#fde68a,#d4af37 30%,#34d399 62%,#a7f3d0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{color:rgba(255,255,255,.88);font-size:19px;line-height:1.65;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:42px}
+.card{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:26px;backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 70px -30px rgba(0,0,0,.75);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:99px 99px 0 0;background:linear-gradient(90deg,transparent,#10b981 30%,#d4af37 70%,transparent)}
+.card:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.55);box-shadow:0 38px 84px -32px rgba(5,150,105,.6),0 16px 44px -18px rgba(212,175,55,.45)}
+.card h3{font-family:Sora,Inter,sans-serif;margin:0 0 12px;color:#fde68a}code{color:#6ee7b7;font-size:13px}ul{padding-left:18px;margin:0}li{margin:7px 0;color:rgba(255,255,255,.88)}
+a.btn{display:inline-block;margin:26px 10px 0 0;padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none;color:#fff;background:linear-gradient(95deg,#047857,#10b981 45%,#d4af37 135%);box-shadow:0 18px 42px -14px rgba(16,185,129,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s ease,filter .25s ease}
+a.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+a.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+footer{margin-top:52px;color:rgba(255,255,255,.62);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="wrap">
 <span class="badge">● Status: Running · v1.0.0</span>
 <h1>Ahsan Portfolio <span class="gold">Server</span></h1>
