@@ -44,7 +44,13 @@ async function createAuth() {
       user: {
         create: {
           before: async (user) => ({
-            data: { ...user, role: roleForEmail(user.email) },
+            data: {
+              ...user,
+              role: roleForEmail(user.email),
+              // The configured admin is trusted: mark verified so Google
+              // account linking is not blocked by requireLocalEmailVerified.
+              ...(roleForEmail(user.email) === "admin" ? { emailVerified: true } : {}),
+            },
           }),
         },
       },
@@ -70,5 +76,29 @@ export async function seedAdmin(): Promise<void> {
     console.log(`✅ Seed admin created: ${email}`);
   } catch {
     console.log(`ℹ️  Seed admin already exists (or sign-up skipped): ${email}`);
+  }
+  // Existing seeded admin was created with emailVerified=false, which makes
+  // Better Auth reject implicit Google linking (error=account_not_linked)
+  // because accountLinking.requireLocalEmailVerified defaults to true.
+  // The ADMIN_EMAIL account is the site owner, so mark it verified + admin.
+  try {
+    const db = await connectDb().catch(() => null);
+    if (db) {
+      const escaped = email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const res = await db.collection("user").updateOne(
+        { email: { $regex: `^${escaped}$`, $options: "i" } },
+        { $set: { emailVerified: true, role: "admin", updatedAt: new Date() } },
+      );
+      if (res.matchedCount > 0) console.log(`✅ Admin email verified for Google linking: ${email}`);
+    } else {
+      for (const u of memoryAuthDb.user) {
+        if (String(u.email || "").toLowerCase() === email) {
+          u.emailVerified = true;
+          u.role = "admin";
+        }
+      }
+    }
+  } catch (err) {
+    console.error("Admin email verification sync failed:", err instanceof Error ? err.message : err);
   }
 }
