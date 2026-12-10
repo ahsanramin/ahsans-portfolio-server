@@ -28,6 +28,9 @@ async function createAuth() {
     database: db ? mongodbAdapter(db) : memoryAdapter(memoryAuthDb),
     trustedOrigins: [clientUrl, authUrl],
     emailAndPassword: { enabled: true, minPasswordLength: 8 },
+    account: {
+      accountLinking: { enabled: true, trustedProviders: ["google"], allowDifferentEmails: false },
+    },
     socialProviders:
       googleId && googleSecret
         ? { google: { clientId: googleId, clientSecret: googleSecret } }

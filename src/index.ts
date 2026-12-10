@@ -4,7 +4,7 @@ import cors from "cors";
 import multer from "multer";
 import { ObjectId } from "mongodb";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
-import { getAuth, memoryAuthDb, ROLES, seedAdmin, type Role } from "./auth.js";
+import { adminEmail, getAuth, memoryAuthDb, ROLES, seedAdmin, type Role } from "./auth.js";
 import { notifyNewMessage } from "./mail.js";
 import {
   COLLECTIONS, deleteItem, deleteMessage, getDb, getSettings, initStore, insertItem,
@@ -35,7 +35,7 @@ async function sessionUser(req: Request): Promise<SessionUser | null> {
   const session = await auth.api.getSession({ headers: fromNodeHeaders(req.headers) }).catch(() => null);
   if (!session?.user) return null;
   const u = session.user as typeof session.user & { role?: string };
-  return { id: u.id, name: u.name, email: u.email, role: (ROLES.includes(u.role as Role) ? u.role : "member") as Role, image: u.image };
+  return { id: u.id, name: u.name, email: u.email, role: (u.email.toLowerCase() === adminEmail() ? "admin" : ROLES.includes(u.role as Role) ? u.role : "member") as Role, image: u.image };
 }
 
 const requireRole = (roles: Role[]) => async (req: Request, res: Response, next: NextFunction) => {
