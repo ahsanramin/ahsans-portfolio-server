@@ -68,16 +68,17 @@ export async function initStore(): Promise<void> {
       else if (key) seen.add(key);
     }
   }
-  // Projects sync: insert missing seeded projects; fill only missing/broken
-  // image and liveUrl — admin-uploaded images and edits are never overwritten.
+  // Projects sync: insert missing seeded projects; force-update image and
+  // liveUrl for known seeded projects so real live-site screenshots and
+  // correct live links always win over stale/generated-cover data.
   for (const project of seed.projects) {
     const existing = await database.collection("projects").findOne({ id: project.id });
     if (!existing) {
       await database.collection("projects").insertOne(project as never);
     } else {
       const patch: Record<string, unknown> = {};
-      if (!existing.image && project.image) patch.image = project.image;
-      if (!existing.liveUrl && project.liveUrl) patch.liveUrl = project.liveUrl;
+      if (project.image && existing.image !== project.image) patch.image = project.image;
+      if (project.liveUrl && existing.liveUrl !== project.liveUrl) patch.liveUrl = project.liveUrl;
       if (Object.keys(patch).length) {
         await database.collection("projects").updateOne({ _id: existing._id }, { $set: patch });
       }
