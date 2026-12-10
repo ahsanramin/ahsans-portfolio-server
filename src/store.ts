@@ -58,6 +58,16 @@ export async function initStore(): Promise<void> {
       );
     }
   }
+  // Dedupe projects by id (concurrent cold-start inserts can duplicate seed rows).
+  {
+    const all = await database.collection("projects").find({}).toArray();
+    const seen = new Set<string>();
+    for (const doc of all) {
+      const key = String(doc.id || "");
+      if (key && seen.has(key)) await database.collection("projects").deleteOne({ _id: doc._id });
+      else if (key) seen.add(key);
+    }
+  }
   // Projects sync: insert missing seeded projects; fill only missing/broken
   // image and liveUrl — admin-uploaded images and edits are never overwritten.
   for (const project of seed.projects) {
