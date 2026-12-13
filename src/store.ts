@@ -94,6 +94,12 @@ export async function initStore(): Promise<void> {
   }
   // Service prices removed at the owner's request: clear any stored prices.
   await database.collection("services").updateMany({}, { $unset: { price: "" } });
+  // Content corrections: force-sync the seeded exp-1 description (no EMS
+  // claim) and post-2 excerpt (fix broken encoding) into an already-seeded DB.
+  const exp1 = seed.experience.find((i) => i.id === "exp-1");
+  if (exp1) await database.collection("experience").updateOne({ id: "exp-1" }, { $set: { description: exp1.description } });
+  const post2 = seed.posts.find((i) => i.id === "post-2");
+  if (post2) await database.collection("posts").updateOne({ id: "post-2" }, { $set: { excerpt: post2.excerpt } });
   const settingsCol = database.collection("settings");
   if ((await settingsCol.countDocuments()) === 0) {
     await settingsCol.insertOne({ _id: "main" as never, ...seed.settings });
