@@ -20,7 +20,7 @@ The **server** for Ahsan Labib Ramin's premium portfolio — companion to the **
 - **Better Auth** — email/password **and Google sign-in**, httpOnly session cookies
 - **Role-based access** enforced server-side: **admin** (full CRUD + users + settings), **editor** (create/edit), **member** (read-only)
 - `ADMIN_EMAIL` always gets the **admin** role — including via Google sign-in; other Google users default to **member**
-- **Content CRUD** for projects, skills, services, testimonials, blog posts and experience/education
+- **Content CRUD** for projects, skills, services, testimonials, blog posts and experience/certification
 - **Messages inbox** — contact-form submissions, read/unread, delete
 - **Image upload** — `POST /api/upload` (admin/editor, JPEG/PNG/WebP/GIF up to 5 MB) uploads to ImgBB when `IMGBB_API_KEY` is set; without it the API returns a clear error and image URLs can be pasted instead
 - **Optional SMTP notification** — new contact messages emailed via Nodemailer when SMTP env vars are set; skipped gracefully otherwise (message still saved)

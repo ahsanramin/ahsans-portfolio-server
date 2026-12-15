@@ -100,6 +100,10 @@ export async function initStore(): Promise<void> {
   if (exp1) await database.collection("experience").updateOne({ id: "exp-1" }, { $set: { description: exp1.description } });
   const post2 = seed.posts.find((i) => i.id === "post-2");
   if (post2) await database.collection("posts").updateOne({ id: "post-2" }, { $set: { excerpt: post2.excerpt } });
+  // Education info removed at owner's request (2026-12-15): drop the Class 9
+  // experience row and force-sync the about text without it.
+  await database.collection("experience").deleteMany({ id: "edu-2" });
+  await database.collection("settings").updateOne({ _id: "main" as never }, { $set: { about: seed.settings.about } });
   const settingsCol = database.collection("settings");
   if ((await settingsCol.countDocuments()) === 0) {
     await settingsCol.insertOne({ _id: "main" as never, ...seed.settings });
