@@ -106,6 +106,16 @@ app.put("/api/settings", requireRole(["admin"]), async (req, res) => {
   ok(res, await updateSettings(req.body));
 });
 
+// Featured projects: dashboard-selectable, homepage shows max 5 in display order.
+const normalizeProject = (body: Record<string, unknown>) => {
+  if (body.featured !== undefined) {
+    const yes = ["yes", "true", "1", "on"].includes(String(body.featured).toLowerCase());
+    body.featured = yes ? "yes" : "no";
+    body.tier = yes ? "featured" : "more";
+  }
+  return body;
+};
+
 // ---- Content CRUD: projects, skills, services, testimonials, posts, experience ----
 app.get("/api/content/:collection", async (req, res) => {
   if (!isCollection(String(req.params.collection))) return fail(res, "Unknown collection.", 404);
@@ -116,12 +126,12 @@ app.post("/api/content/:collection", requireRole(["admin", "editor"]), async (re
   if (!req.body || typeof req.body !== "object") return fail(res, "Invalid data.");
   const existing = await listItems(req.params.collection as CollectionName);
   const id = req.body.id && !existing.some((i) => i.id === req.body.id) ? String(req.body.id) : newId(String(req.params.collection).slice(0, -1));
-  ok(res, await insertItem(req.params.collection as CollectionName, { ...req.body, id }), 201);
+  ok(res, await insertItem(req.params.collection as CollectionName, { ...(String(req.params.collection) === "projects" ? normalizeProject(req.body) : req.body), id }), 201);
 });
 app.put("/api/content/:collection", requireRole(["admin", "editor"]), async (req, res) => {
   if (!isCollection(String(req.params.collection))) return fail(res, "Unknown collection.", 404);
   if (!req.body?.id) return fail(res, "Item id is required.");
-  const updated = await updateItem(req.params.collection as CollectionName, String(req.body.id), req.body);
+  const updated = await updateItem(req.params.collection as CollectionName, String(req.body.id), String(req.params.collection) === "projects" ? normalizeProject(req.body) : req.body);
   return updated ? ok(res, updated) : fail(res, "Item not found.", 404);
 });
 app.delete("/api/content/:collection", requireRole(["admin"]), async (req, res) => {
