@@ -11,7 +11,7 @@ export function seedContent(): SeedContent {
       headline: "Full-Stack Web Developer",
       tagline: "Next.js, React, Node.js, Express.js & MongoDB — premium websites, web apps, dashboards and APIs.",
       about:
-        "I am Ahsan Labib Ramin, a full-stack web developer from Netrokona, Bangladesh. I completed the Programming Hero Complete Web Development Course (Batch 13) with a Certificate of Completion with Excellence. I build fast, premium, fully responsive websites and web applications — from school and business websites to dashboards, booking systems and REST APIs — with clean code and a polished user experience.",
+        "I am Ahsan Labib Ramin, a full-stack web developer from Netrokona, Bangladesh and a Class 9 student at Netrokona Collectorate School. I completed the Programming Hero Complete Web Development Course (Batch 13) with a Certificate of Completion with Excellence. I build fast, premium, fully responsive websites and web applications — from school and business websites to dashboards, booking systems and REST APIs — with clean code and a polished user experience.",
       location: "Netrokona, Bangladesh",
       photo: "/profile.jpg",
       email: "ahsanramin25@gmail.com",
@@ -88,6 +88,7 @@ export function seedContent(): SeedContent {
     experience: [
       { id: "exp-1", title: "Lead Developer — Netrokona Collectorate School Website", organization: "Netrokona Collectorate School", period: "2026 — Present", type: "Experience", description: "Designed, built and deployed a premium English-only full-stack school website with online admission, admin dashboard, notices, teachers, gallery and reviews. The admission form requires all four documents before an application can be submitted.", link: "/projects/netrokona-collectorate-school", linkLabel: "View the project" },
       { id: "exp-2", title: "Full-Stack Web Developer (Freelance)", organization: "Self-employed", period: "2026 — Present", type: "Experience", description: "Building premium websites, web applications, dashboards and APIs with Next.js, React, Node.js, Express.js and MongoDB for schools, businesses and individuals." },
+      { id: "edu-2", title: "Class 9 Student", organization: "Netrokona Collectorate School", period: "2026 — Present", type: "Education", description: "Class 9 student at Netrokona Collectorate School, Netrokona, Bangladesh." },
       { id: "edu-1", title: "Complete Web Development Course — Certificate of Completion with Excellence", organization: "Programming Hero (Batch 13)", period: "2026", type: "Education", description: "HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js and MongoDB." },
     ],
     process: [
