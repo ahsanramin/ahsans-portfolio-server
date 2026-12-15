@@ -58,6 +58,16 @@ export async function initStore(): Promise<void> {
       if (Object.keys(patch).length) await database.collection("skills").updateOne({ _id: existing._id }, { $set: patch });
     }
   }
+  // Dedupe skills by name (concurrent cold-start sync can insert duplicates).
+  {
+    const all = await database.collection("skills").find({}).toArray();
+    const seen = new Set<string>();
+    for (const doc of all) {
+      const key = String(doc.name || "").toLowerCase();
+      if (key && seen.has(key)) await database.collection("skills").deleteOne({ _id: doc._id });
+      else if (key) seen.add(key);
+    }
+  }
   // Removed from the portfolio at the owner's request (GitHub repos untouched):
   // delete any existing production rows for these projects on startup.
   await database.collection("projects").deleteMany({
