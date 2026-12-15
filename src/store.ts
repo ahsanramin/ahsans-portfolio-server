@@ -51,11 +51,11 @@ export async function initStore(): Promise<void> {
     const existing = await database.collection("skills").findOne({ name: { $in: names } });
     if (!existing) {
       await database.collection("skills").insertOne(skill as never);
-    } else if (!existing.description) {
-      await database.collection("skills").updateOne(
-        { _id: existing._id },
-        { $set: { description: skill.description, category: existing.category || skill.category } },
-      );
+    } else {
+      const patch: Record<string, unknown> = {};
+      if (!existing.description) { patch.description = skill.description; patch.category = existing.category || skill.category; }
+      if (!existing.logo && skill.logo) patch.logo = skill.logo;
+      if (Object.keys(patch).length) await database.collection("skills").updateOne({ _id: existing._id }, { $set: patch });
     }
   }
   // Removed from the portfolio at the owner's request (GitHub repos untouched):

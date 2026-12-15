@@ -68,7 +68,7 @@ export function seedContent(): SeedContent {
       ["MongoDB", "Database", "Document database design for content, users and applications."],
       ["Git & GitHub", "Tools", "Version control, repositories and collaborative workflows."],
       ["Vercel Deployment", "Tools", "Deploying and managing production client and server projects."],
-    ].map(([name, category, description], i) => ({ id: `skill-${i + 1}`, name, category, description })),
+    ].map(([name, category, description], i) => ({ id: `skill-${i + 1}`, name, category, description, logo: ({ HTML:"/tech/html5.svg", CSS:"/tech/css3.svg", JavaScript:"/tech/javascript.svg", TypeScript:"/tech/typescript.svg", "React.js":"/tech/react.svg", "Next.js":"/tech/nextjs.svg", "Tailwind CSS":"/tech/tailwind.svg", "Node.js":"/tech/nodejs.svg", "Express.js":"/tech/express.svg", "REST APIs":"/tech/rest-api.svg", "Authentication & Roles":"/tech/auth.svg", MongoDB:"/tech/mongodb.svg", "Git & GitHub":"/tech/git.svg", "Vercel Deployment":"/tech/vercel.svg" } as Record<string,string>)[name] || "" })),
     services: [
       { id: "svc-websites", title: "Premium Websites", icon: "🌐", description: "Fast, fully responsive, premium-design websites for businesses, schools, coaching centres and organisations.", deliverables: "Responsive premium design, Contact form & social links, SEO-friendly pages, Fast loading" },
       { id: "svc-webapps", title: "Full-Stack Web Applications", icon: "🧩", description: "Complete web apps with authentication, role-based dashboards, databases and admin panels.", deliverables: "Authentication & user roles, Admin dashboard, Database design, Deployment included" },
