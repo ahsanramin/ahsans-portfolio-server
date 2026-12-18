@@ -72,8 +72,8 @@ export async function initStore(): Promise<void> {
   // delete any existing production rows for these projects on startup.
   await database.collection("projects").deleteMany({
     $or: [
-      { id: { $in: ["react-fundamentals", "foundation-program-assignment-1", "qurbanir-hat"] } },
-      { title: { $in: ["React Fundamentals", "Foundation Program Assignment 1", "Qurbanir Hat"] } },
+      { id: { $in: ["react-fundamentals", "foundation-program-assignment-1", "qurbanir-hat", "assignment-07"] } },
+      { title: { $in: ["React Fundamentals", "Foundation Program Assignment 1", "Qurbanir Hat", "Assignment 07"] } },
     ],
   });
   // Dedupe projects by id (concurrent cold-start inserts can duplicate seed rows).
